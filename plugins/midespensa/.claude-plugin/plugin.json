@@ -1,0 +1,12 @@
+{
+  "name": "midespensa",
+  "version": "0.1.0",
+  "description": "Tu semana de comidas de Mi Despensa en Claude Code: el plan, la lista de compras y los precios de hoy en los supermercados de RD.",
+  "author": {
+    "name": "Mi Despensa",
+    "email": "hola@midespensa.com.do",
+    "url": "https://midespensa.com.do"
+  },
+  "homepage": "https://midespensa.com.do",
+  "keywords": ["meal-planning", "groceries", "dominican-republic", "mcp"]
+}

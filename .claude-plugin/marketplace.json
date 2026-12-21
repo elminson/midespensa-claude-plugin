@@ -1,0 +1,17 @@
+{
+  "name": "midespensa",
+  "owner": {
+    "name": "Mi Despensa",
+    "email": "hola@midespensa.com.do"
+  },
+  "metadata": {
+    "description": "El plugin oficial de Mi Despensa (midespensa.com.do) para Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "midespensa",
+      "source": "./plugins/midespensa",
+      "description": "Tu semana de comidas de Mi Despensa en Claude Code: el plan, la lista de compras y los precios de hoy en los supermercados de RD."
+    }
+  ]
+}
