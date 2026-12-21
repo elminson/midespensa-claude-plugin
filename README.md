@@ -1,6 +1,6 @@
-# Mi Despensa para Claude Code
+# Mi Despensa para Claude
 
-Lleva tu semana de [Mi Despensa](https://midespensa.com.do) a Claude Code: el plan de desayuno, almuerzo y cena, la lista de compras y los precios de hoy en los supermercados de RD.
+Lleva tu semana de [Mi Despensa](https://midespensa.com.do) a Claude: el plan de desayuno, almuerzo y cena, la lista de compras y los precios de hoy en los supermercados de RD.
 
 ## Instalar
 
@@ -24,7 +24,7 @@ Necesitas una cuenta de Mi Despensa. La semana gratis incluye una parte de las h
 
 ## English
 
-Brings your [Mi Despensa](https://midespensa.com.do) week into Claude Code: breakfast, lunch and dinner, the shopping list, and today's prices in Dominican supermarkets.
+Brings your [Mi Despensa](https://midespensa.com.do) week into Claude: breakfast, lunch and dinner, the shopping list, and today's prices in Dominican supermarkets.
 
 ```
 /plugin marketplace add elminson/midespensa-claude-plugin
