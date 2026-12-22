@@ -1,0 +1,58 @@
+{
+  "name": "midespensa",
+  "version": "1.0.0",
+  "description": "Your Mi Despensa week: the meal plan, recipes, shopping list and today's Dominican supermarket prices.",
+  "author": {
+    "name": "Mi Despensa",
+    "email": "hola@midespensa.com.do",
+    "url": "https://midespensa.com.do"
+  },
+  "homepage": "https://midespensa.com.do",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Mi Despensa",
+    "shortDescription": "Meal plans & DR grocery prices",
+    "longDescription": "Mi Despensa plans a household's breakfasts, lunches and dinners for the week within a budget, priced from real listings at Dominican supermarkets such as Sirena, Nacional, Plaza Lama and Garrido, in Dominican pesos.\n\nConnect it to ask about your own week: what to cook today, the full recipe for a dish, this week's shopping list with quantities, packs, shops and costs, and where everyday staples like rice, beans, eggs, milk and chicken are cheapest today.\n\nIt only reads. It cannot change your plan, preferences or billing; to swap a meal or edit your week, use midespensa.com.do. Answers follow your language and default to Spanish.\n\nYou need a Mi Despensa account. The free week includes part of the tools; a paid plan includes all of them.",
+    "developerName": "Mi Despensa",
+    "category": "Productivity",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://midespensa.com.do",
+    "supportURL": "https://github.com/elminson/midespensa-claude-plugin/issues",
+    "privacyPolicyURL": "https://midespensa.com.do/privacy",
+    "termsOfServiceURL": "https://midespensa.com.do/terms",
+    "defaultPrompt": [
+      "¿Qué cocino hoy?",
+      "Dame la lista de compras de esta semana.",
+      "¿Dónde está más barato el arroz hoy?"
+    ],
+    "brandColor": "#4D7C0F",
+    "brandColorDark": "#A8CC4A",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "commerce": false,
+        "commerce_description": "Mi Despensa does not sell products or process payments through this plugin; it only reads the user's meal plan and prices."
+      },
+      "publication": {
+        "release_notes": "First release: read the week's meal plan, recipes, the shopping list, today's staple prices and the account's plan. Read-only.",
+        "countries": [
+          "DO",
+          "US"
+        ],
+        "translations": {
+          "es-419": {
+            "subtitle": "Tu semana de comidas en RD",
+            "description": "Mi Despensa planifica el desayuno, el almuerzo y la cena de la semana dentro de un presupuesto, con precios reales de supermercados dominicanos como Sirena, Nacional, Plaza Lama y Garrido, en pesos.\n\nConéctalo para preguntar qué cocinar hoy, ver la receta completa de un plato, la lista de compras de la semana con cantidades, tiendas y costos, y dónde están más baratos hoy el arroz, las habichuelas, los huevos, la leche y el pollo.\n\nSolo lee: no cambia tu plan, tus preferencias ni tu pago. Para cambiar un plato o tu semana, usa midespensa.com.do.\n\nNecesitas una cuenta de Mi Despensa. La semana gratis incluye parte de las herramientas; el plan pagado las incluye todas."
+          }
+        }
+      }
+    }
+  }
+}
