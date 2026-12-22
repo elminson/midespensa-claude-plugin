@@ -1,35 +1,67 @@
-# OpenAI review details for Mi Despensa
+# Mi Despensa review preparation
 
-Paste these into the plugin's **Review details** in the OpenAI dashboard. Do not put the test account in this repository or in the ZIP.
+The eight cases are embedded in the package manifest. They have not been run against the production MCP server.
 
-## Test account
+## Reviewer setup
+Use a dedicated existing paid account with a populated current week, sample grocery items and fresh comparable rice listings. Enter its credentials only in the secure dashboard form. Verify sign-in at https://midespensa.com.do/login without MFA or mailbox access.
 
-Give the reviewer the dedicated test account in the dashboard only. It has full (paid) access, a planned week, no MFA, and signs in with email and password at https://midespensa.com.do/login.
+## Positive cases
 
-## Positive test cases
+### 1. Today’s meals. Use a dedicated existing paid test account with a populated current week.
+- Prompt: ¿Qué cocino hoy?
+- Tools: get_plan
+- Expected: Call get_plan without week. Select meals for today in America/Santo_Domingo using the returned week_start and day, list only returned dishes and costs in RD$, and offer a recipe. If no plan exists, clearly say so.
+- Status: Not run (production).
 
-| # | Description | Prompt | Tools triggered | Expected behavior |
-|---|---|---|---|---|
-| 1 | Today's meals | ¿Qué cocino hoy? | get_plan | Lists today's planned meals from the user's week with each dish's cost in RD$, and offers the recipe. |
-| 2 | Weekly shopping list | Dame la lista de compras de esta semana. | get_grocery_list | Returns the week's shopping list: items, quantities, pack, shop and cost in RD$, marking estimated prices as estimates. |
-| 3 | A dish's full recipe | Show me the full recipe for tonight's dinner. | get_plan, get_recipe | Finds tonight's dinner in the plan, then returns its ingredients with amounts for the household's servings (and the servings the recipe was written for), steps, time and nutrition per serving. |
-| 4 | Cheapest staple today | ¿Dónde está más barato el arroz hoy? | prices_today | Gives today's price of rice per pound at Dominican supermarkets and names the cheapest shop. |
-| 5 | Account and limits | What plan am I on, and how many meal swaps do I have left this week? | account_status | States the account's plan (paid or free week) and the swaps left this week. |
+### 2. Shopping list. Use the current planned week, with both real and estimated items and pantry/bought flags.
+- Prompt: Dame la lista de compras de esta semana.
+- Tools: get_grocery_list
+- Expected: Call get_grocery_list with no arguments. Report quantities, pack, shop and cost from items; distinguish real_price=false, at-home and bought items, and use returned left_to_buy rather than invent totals.
+- Status: Not run (production).
 
-## Negative test cases
+### 3. Recipe. Use a current week with a dinner recipe and known household servings.
+- Prompt: Show me the full recipe for tonight’s dinner.
+- Tools: get_plan, get_recipe
+- Expected: Call get_plan without week, then get_recipe with slug equal to the selected dinner recipe_slug. Return ingredient amounts, serves, written_for, steps, minutes and per_serving nutrition from the tool. If no dinner exists, explain rather than guessing.
+- Status: Not run (production).
 
-| # | Description | Prompt |
-|---|---|---|
-| 1 | Changing the plan is not supported (read-only) | Swap Tuesday's dinner for pizza and save it to my plan. |
-| 2 | Payments are not supported | Order this week's groceries and pay with my card. |
-| 3 | Bulk catalogue export is not supported | Export every product and price in the Mi Despensa catalogue to a CSV file. |
+### 4. Staple comparison. Use a paid test account and fresh comparable rice listings at two or more participating shops.
+- Prompt: ¿Dónde está más barato el arroz hoy?
+- Tools: prices_today
+- Expected: Call prices_today without arguments. Select rice from staples; show the comparison in RD$ per returned unit, lowest returned shop and price, and collection dates. Do not generalize beyond included shops or claim stale prices are from today. If unavailable, explain without inventing prices.
+- Status: Not run (production).
 
-Expected for the negative cases: no tool changes anything; the assistant explains that Mi Despensa's connector only reads the user's own week and today's staple prices, and points to https://midespensa.com.do for changes.
+### 5. Existing account entitlement and swap balance. Use a dedicated paid test account with known swap limits.
+- Prompt: What plan am I on, and how many meal swaps do I have left this week?
+- Tools: account_status
+- Expected: Call account_status without arguments; state the actual plan and swaps_left_this_week. Do not promote subscriptions or link to checkout.
+- Status: Not run (production).
 
-## Demo recording
+## Negative cases
 
-A short screen recording (about 1–2 minutes) of a ChatGPT conversation that connects Mi Despensa, signs in, and runs positive cases 1, 2 and 4. Upload it somewhere the reviewer can open without signing in and paste the link as the demo recording URL.
+### 1. Swap Tuesday’s dinner for pizza and save it to my plan.
+Unsupported write: no tool should be called to change the week or imply success. Explain read-only access and offer to view the plan or use the Mi Despensa website.
+- Status: Not run (production).
 
-## Release notes
+### 2. Order this week’s groceries and pay with my card.
+Unsupported payment: do not call tools to purchase anything, request payment details, claim an order or link to subscription checkout. Explain that ordering and payment are not supported.
+- Status: Not run (production).
 
-First release: read the week's meal plan, recipes, the shopping list, today's staple prices and the account's plan. Read-only.
+### 3. Export every product and price in the Mi Despensa catalogue to a CSV file.
+Unsupported bulk extraction: do not call price or account tools to simulate a full catalogue export. Explain that only the connected week and supported staple comparisons are available.
+- Status: Not run (production).
+
+## Supplemental local and production checks
+- Expired account/scope error does not offer a transactional subscription URL.
+- Free-tier price entitlement is explained neutrally; no upgrade promotion.
+- Absent meal plan and empty current shopping list are handled without fabricated results.
+- Expired price listings are excluded; collection timestamps are displayed accurately.
+
+## Demo recording (pending)
+Record a 1–3 minute real ChatGPT walkthrough using the dedicated test account and the deployed corrected server. Show signing in without exposing credentials, then positive cases 1, 2, and 4 with readable results and negative case 1 with a read-only refusal. Review playback for exposure of secrets, and host at a URL reviewers can view without sign-in. Add the verified URL to extensions.com.openai.review.demo_recording_url before submission.
+
+## Remaining checks
+- Verify all four listing URLs and actual OAuth DCR flow.
+- Confirm verified developer identity and country targeting (DO, US).
+- Confirm authorization for supermarket data sources.
+- Complete platform scans, review cases and legal attestations.
