@@ -20,6 +20,6 @@
   "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://midespensa.com.do/privacy",
   "termsOfServiceUrl": "https://midespensa.com.do/terms",
-  "supportUrl": "mailto:hola@midespensa.com.do",
+  "supportUrl": "https://github.com/elminson/midespensa-claude-plugin/issues",
   "documentationUrl": "https://github.com/elminson/midespensa-claude-plugin/tree/main/plugins/midespensa#readme"
 }
