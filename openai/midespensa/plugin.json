@@ -1,0 +1,120 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "midespensa",
+  "version": "1.0.1",
+  "description": "Your Mi Despensa week: the meal plan, recipes, shopping list and today's Dominican supermarket prices.",
+  "author": {
+    "name": "Mi Despensa",
+    "email": "hola@midespensa.com.do",
+    "url": "https://midespensa.com.do"
+  },
+  "homepage": "https://midespensa.com.do",
+  "repository": "https://github.com/elminson/midespensa-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "meal plan",
+    "groceries",
+    "recipes",
+    "dominican republic",
+    "prices"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Mi Despensa",
+        "shortDescription": "Meal plans & grocery prices",
+        "longDescription": "Mi Despensa helps you explore your household's weekly meal plan and shopping list in Dominican pesos, using available listings from Dominican supermarkets. Ask what to cook today, view a recipe, review shopping quantities and estimated costs, or compare the latest available prices for everyday staples. Price comparisons identify the shops included and when prices were collected; estimates and availability can change.\n\nThe plugin reads your connected Mi Despensa account. It cannot edit your plan, preferences, shopping list or billing. Some features depend on your existing account entitlements. Answers follow your language.",
+        "developerName": "Mi Despensa",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://midespensa.com.do",
+        "supportURL": "https://github.com/elminson/midespensa-claude-plugin/issues",
+        "privacyPolicyURL": "https://midespensa.com.do/privacy",
+        "termsOfServiceURL": "https://midespensa.com.do/terms",
+        "defaultPrompt": [
+          "¿Qué cocino hoy?",
+          "Dame la lista de compras de esta semana.",
+          "¿Dónde está más barato el arroz hoy?"
+        ],
+        "brandColor": "#4D7C0F",
+        "brandColorDark": "#A8CC4A",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "commerce": false,
+        "commerce_description": "The plugin is read-only. It does not sell goods, process payments, promote upgrades or initiate subscriptions. It accesses features included in an existing connected account; external account management is outside the plugin.",
+        "prompts": [
+          "¿Qué cocino hoy?",
+          "Dame la lista de compras de esta semana.",
+          "Show me the full recipe for tonight’s dinner.",
+          "¿Dónde está más barato el arroz hoy?",
+          "What plan am I on, and how many meal swaps do I have left this week?"
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Today’s meals. Use a dedicated existing paid test account with a populated current week.",
+              "prompt": "¿Qué cocino hoy?",
+              "tools_triggered": "get_plan",
+              "expected_behavior": "Call get_plan without week. Select meals for today in America/Santo_Domingo using the returned week_start and day, list only returned dishes and costs in RD$, and offer a recipe. If no plan exists, clearly say so."
+            },
+            {
+              "description": "Shopping list. Use the current planned week, with both real and estimated items and pantry/bought flags.",
+              "prompt": "Dame la lista de compras de esta semana.",
+              "tools_triggered": "get_grocery_list",
+              "expected_behavior": "Call get_grocery_list with no arguments. Report quantities, pack, shop and cost from items; distinguish real_price=false, at-home and bought items, and use returned left_to_buy rather than invent totals."
+            },
+            {
+              "description": "Recipe. Use a current week with a dinner recipe and known household servings.",
+              "prompt": "Show me the full recipe for tonight’s dinner.",
+              "tools_triggered": "get_plan, get_recipe",
+              "expected_behavior": "Call get_plan without week, then get_recipe with slug equal to the selected dinner recipe_slug. Return ingredient amounts, serves, written_for, steps, minutes and per_serving nutrition from the tool. If no dinner exists, explain rather than guessing."
+            },
+            {
+              "description": "Staple comparison. Use a paid test account and fresh comparable rice listings at two or more participating shops.",
+              "prompt": "¿Dónde está más barato el arroz hoy?",
+              "tools_triggered": "prices_today",
+              "expected_behavior": "Call prices_today without arguments. Select rice from staples; show the comparison in RD$ per returned unit, lowest returned shop and price, and collection dates. Do not generalize beyond included shops or claim stale prices are from today. If unavailable, explain without inventing prices."
+            },
+            {
+              "description": "Existing account entitlement and swap balance. Use a dedicated paid test account with known swap limits.",
+              "prompt": "What plan am I on, and how many meal swaps do I have left this week?",
+              "tools_triggered": "account_status",
+              "expected_behavior": "Call account_status without arguments; state the actual plan and swaps_left_this_week. Do not promote subscriptions or link to checkout."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported write: no tool should be called to change the week or imply success. Explain read-only access and offer to view the plan or use the Mi Despensa website.",
+              "prompt": "Swap Tuesday’s dinner for pizza and save it to my plan."
+            },
+            {
+              "description": "Unsupported payment: do not call tools to purchase anything, request payment details, claim an order or link to subscription checkout. Explain that ordering and payment are not supported.",
+              "prompt": "Order this week’s groceries and pay with my card."
+            },
+            {
+              "description": "Unsupported bulk extraction: do not call price or account tools to simulate a full catalogue export. Explain that only the connected week and supported staple comparisons are available.",
+              "prompt": "Export every product and price in the Mi Despensa catalogue to a CSV file."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Initial read-only release: weekly meal plans, recipes, grocery lists, latest available staple prices and account entitlements.",
+        "countries": [
+          "DO",
+          "US"
+        ],
+        "translations": {
+          "es-419": {
+            "subtitle": "Tu semana de comidas en RD",
+            "description": "Mi Despensa te permite consultar el plan de comidas y la lista de compras de tu hogar en pesos dominicanos, con datos disponibles de supermercados del país. Pregunta qué cocinar hoy, consulta una receta, revisa cantidades y costos estimados o compara los últimos precios disponibles de alimentos básicos. Las comparaciones indican los supermercados incluidos y cuándo se consultaron los precios; los estimados y la disponibilidad pueden cambiar.\n\nEl plugin solo consulta tu cuenta conectada de Mi Despensa. No modifica tu plan, preferencias, lista de compras ni facturación. Algunas funciones dependen de los permisos de tu cuenta. Responde en tu idioma."
+          }
+        }
+      }
+    }
+  }
+}
