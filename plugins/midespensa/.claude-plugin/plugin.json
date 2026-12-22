@@ -1,5 +1,6 @@
 {
   "name": "midespensa",
+  "displayName": "Mi Despensa",
   "version": "0.1.1",
   "description": "Tu semana de comidas de Mi Despensa en Claude: el plan, las recetas, la lista de compras y los precios de hoy en los supermercados de RD.",
   "author": {
@@ -17,5 +18,8 @@
   "license": "MIT",
   "repository": "https://github.com/elminson/midespensa-claude-plugin",
   "icon": ".claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://midespensa.com.do/privacy"
+  "privacyPolicyUrl": "https://midespensa.com.do/privacy",
+  "termsOfServiceUrl": "https://midespensa.com.do/terms",
+  "supportUrl": "mailto:hola@midespensa.com.do",
+  "documentationUrl": "https://github.com/elminson/midespensa-claude-plugin/tree/main/plugins/midespensa#readme"
 }
