@@ -15,5 +15,7 @@
     "mcp"
   ],
   "license": "MIT",
-  "repository": "https://github.com/elminson/midespensa-claude-plugin"
+  "repository": "https://github.com/elminson/midespensa-claude-plugin",
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://midespensa.com.do/privacy"
 }
